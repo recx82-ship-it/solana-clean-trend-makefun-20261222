@@ -27,8 +27,12 @@ const ATR_N = 14;
 const MAX_POSITIONS = 4;
 const MAX_WEIGHT = 0.235; // under the 25% cap, room for price drift
 const MIN_WEIGHT = 0.07;
-const MAX_EXPOSURE = 0.88;
-const RISK_PER_TRADE = 0.009; // equity fraction risked to the stop
+// Revision after dev grading: trim gross exposure and per-trade risk
+// a touch. Dev drawdown was small, but the forward window is unseen;
+// keeping a larger cash buffer costs little in a trend and cushions
+// a gap against the book before hourly exits can react.
+const MAX_EXPOSURE = 0.86;
+const RISK_PER_TRADE = 0.0085; // equity fraction risked to the stop
 const SCORED_BARS = 72; // final window: 3 whole UTC days of 1h bars
 
 interface Series {
